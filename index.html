@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorite Snack 🍫</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-choco: #480ca8; /* Wrapper blue vibe */
+            --milk-choco: #7f5539;
+            --caramel: #ede0d4;
+            --strawberry: #ff85a1;
+        }
+
+        body {
+            margin: 0;
+            background-color: #2b1d0e; /* Deep chocolate background */
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        #bg-elements { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+        /* Floating Chocolates */
+        .choco-float {
+            position: absolute;
+            animation: fall linear infinite;
+            font-size: 30px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Pinterest Aesthetic Envelope */
+        .envelope-wrapper {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope-wrapper:hover { transform: scale(1.05); }
+
+        .card {
+            background: #fff;
+            color: #333;
+            padding: 40px 25px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 380px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 8px solid #7f5539; /* Chocolate border */
+            display: none; /* Hidden until "Unwrap" is clicked */
+        }
+
+        .unwrap-btn {
+            background: #ff85a1;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 20px;
+            border: none;
+            font-family: 'Dancing Script', cursive;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #7f5539; font-size: 2.5rem; margin-bottom: 10px; }
+        
+        .story-text { line-height: 1.6; font-size: 1rem; color: #555; }
+        
+        .pair-box {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            background: #fdf0d5;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .strawberry-choco {
+            color: var(--strawberry);
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="cuteTune" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Lofi-Study-Relax-Chill-Hop-Music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="bg-elements"></div>
+
+    <div id="startView">
+        <button class="unwrap-btn" onclick="openGift()">Tap to Unwrap your Chocolate 🍫</button>
+    </div>
+
+    <div class="card" id="mainCard">
+        <div style="font-size: 50px;">💌🍫</div>
+        <h1>Sweetest Secret!</h1>
+        
+        <div class="story-text">
+            You’re the <b>KitKat</b> to my break—always there to make things better. 
+            I might love my <b>Cadbury Roasted Almond</b>, but I’m "nuts" about you! 🌰
+            <br><br>
+            <div class="pair-box">
+                <span>🍫 KitKat (Him)</span>
+                <span>➕</span>
+                <span>🍫 Almond (Me)</span>
+            </div>
+            We’re like a <b>Chocolate-Dipped Strawberry</b> <span class="strawberry-choco">🍓</span>—the perfect mix of sweet and a little bit tart.
+        </div>
+
+        <p style="font-family: 'Dancing Script'; font-size: 1.8rem; color: #7f5539;">Happy Chocolate Day, My Love!</p>
+    </div>
+
+    <script>
+        function openGift() {
+            // Play Music
+            document.getElementById('cuteTune').play();
+            
+            // Hide Start Button, Show Card
+            document.getElementById('startView').style.display = 'none';
+            document.getElementById('mainCard').style.display = 'block';
+            
+            // Change body color to a softer chocolate/strawberry mix
+            document.body.style.backgroundColor = "#ede0d4";
+            
+            startChocoRain();
+        }
+
+        function startChocoRain() {
+            const container = document.getElementById('bg-elements');
+            const treats = ['🍫', '🍓', '😋', '🍭', '💖', '🍪'];
+            
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('choco-float');
+                el.innerText = treats[Math.floor(Math.random() * treats.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                container.appendChild(el);
+                
+                setTimeout(() => el.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
